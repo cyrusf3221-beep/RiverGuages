@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon: a light river curve with a yellow dot, on the app's blue. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#C4DCFF"
+        android:pathData="M28,70 C36,58 44,62 52,56 C60,50 68,46 80,48 L80,78 L28,78 Z" />
+    <path
+        android:fillColor="#FFE08A"
+        android:pathData="M74,48 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 Z" />
+</vector>

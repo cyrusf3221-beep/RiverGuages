@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">River Gauges</string>
+    <string name="widget_name">River Gauges</string>
+    <string name="widget_description">Cattaraugus Creek and Salmon River: flow, high or low water, temperature, turbidity and gauge health</string>
+    <string name="loading">Loading…</string>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="cant_reach">Can\'t reach USGS: %1$s</string>
+    <string name="refresh">Refresh</string>
+    <string name="switch_unit">Switch between Fahrenheit and Celsius</string>
+    <string name="curve">Flow over the last day</string>
+    <string name="no_record">No record for today</string>
+    <string name="no_fnu_sensor">No FNU sensor</string>
+    <string name="visibility">Visibility %1$s (estimate)</string>
+    <string name="open_usgs">Open on USGS ›</string>
+    <string name="notes">Flow is in cubic feet per second. High water means above the 90th percentile of flow for this calendar day over the gauge\'s record; low water means below the 10th. Visibility is a rough estimate from turbidity (FNU), not a measurement: about 10 ft at 1 FNU, 3 ft at 5 FNU and under a foot past 25 FNU. All USGS readings are provisional. The Salmon River gauge at Pineville does not measure turbidity.</string>
+</resources>

@@ -1,0 +1,40 @@
+# Builds the app on GitHub's computers whenever the code changes (or when you press "Run workflow"),
+# then attaches RiverGauges.apk to a release named "latest" that you can download on your phone.
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk RiverGauges.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RiverGauges-apk
+          path: RiverGauges.apk
+
+      - name: Publish the APK as a release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest RiverGauges.apk --title "River Gauges" --notes "Built from commit ${GITHUB_SHA::7}. Download RiverGauges.apk below and open it on your phone."
