@@ -35,7 +35,7 @@ object Store {
 
     private fun parse(o: JSONObject): Snapshot {
         val list = o.getJSONArray("readings")
-        Snapshot(o.getLong("fetchedAt"), List(list.length()) { i ->
+        return Snapshot(o.getLong("fetchedAt"), List(list.length()) { i ->
             val r = list.getJSONObject(i)
             Reading(
                 id = r.getString("id"),
