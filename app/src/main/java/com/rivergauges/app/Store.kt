@@ -28,8 +28,12 @@ object Store {
         prefs(c).edit().putString("snapshot", o.toString()).remove("error").apply()
     }
 
-    fun load(c: Context): Snapshot? = try {
-        val o = JSONObject(prefs(c).getString("snapshot", null) ?: return null)
+    fun load(c: Context): Snapshot? {
+        val text = prefs(c).getString("snapshot", null) ?: return null
+        return try { parse(JSONObject(text)) } catch (e: Exception) { null }
+    }
+
+    private fun parse(o: JSONObject): Snapshot {
         val list = o.getJSONArray("readings")
         Snapshot(o.getLong("fetchedAt"), List(list.length()) { i ->
             val r = list.getJSONObject(i)
@@ -42,7 +46,7 @@ object Store {
                 percentiles = if (r.isNull("percentiles")) null else nums(r.optJSONArray("percentiles")),
             )
         })
-    } catch (e: Exception) { null }
+    }
 
     fun setError(c: Context, message: String?) = prefs(c).edit().putString("error", message ?: "Could not reach USGS").apply()
     fun error(c: Context): String? = prefs(c).getString("error", null)
@@ -51,11 +55,14 @@ object Store {
     fun fahrenheit(c: Context) = prefs(c).getBoolean("fahrenheit", true)
     fun toggleUnit(c: Context) = prefs(c).edit().putBoolean("fahrenheit", !fahrenheit(c)).apply()
 
-    fun loadStats(c: Context, day: String): Map<String, List<Double>>? = try {
-        val o = JSONObject(prefs(c).getString("stats", null) ?: return null)
-        if (o.getString("day") != day) null
-        else o.getJSONObject("sites").let { s -> s.keys().asSequence().associateWith { nums(s.getJSONArray(it)) } }
-    } catch (e: Exception) { null }
+    fun loadStats(c: Context, day: String): Map<String, List<Double>>? {
+        val text = prefs(c).getString("stats", null) ?: return null
+        return try {
+            val o = JSONObject(text)
+            if (o.getString("day") != day) null
+            else o.getJSONObject("sites").let { s -> s.keys().asSequence().associateWith { nums(s.getJSONArray(it)) } }
+        } catch (e: Exception) { null }
+    }
 
     fun saveStats(c: Context, day: String, stats: Map<String, List<Double>>) {
         val sites = JSONObject().apply { stats.forEach { (k, v) -> put(k, arr(v)) } }
